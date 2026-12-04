@@ -1,1 +1,0 @@
-"""Chartino Market bot package."""
