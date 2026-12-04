@@ -1,13 +1,19 @@
 
-name: Telegram Bot Test
+name: Telegram Bot 24H Cycle
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
+
+concurrency:
+  group: telegram-bot
+  cancel-in-progress: true
 
 jobs:
   run-bot:
     runs-on: ubuntu-latest
-    timeout-minutes: 360
+    timeout-minutes: 350
 
     steps:
       - name: Download project
@@ -20,15 +26,6 @@ jobs:
 
       - name: Install requirements
         run: pip install -r requirements.txt
-
-      - name: Check secrets
-        env:
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-        run: |
-          test -n "$TELEGRAM_TOKEN"
-          test -n "$GROQ_API_KEY"
-          echo "Secrets are configured."
 
       - name: Start Telegram Bot
         env:
