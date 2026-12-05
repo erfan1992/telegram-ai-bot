@@ -8,7 +8,7 @@ on:
 
 concurrency:
   group: telegram-bot
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   run-bot:
@@ -26,6 +26,15 @@ jobs:
 
       - name: Install requirements
         run: pip install -r requirements.txt
+
+      - name: Check secrets
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          test -n "$TELEGRAM_TOKEN"
+          test -n "$GROQ_API_KEY"
+          echo "Secrets are configured."
 
       - name: Start Telegram Bot
         env:
